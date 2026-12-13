@@ -15,7 +15,7 @@ export function makeScorer({ api, countApi, gapMs = 3000, fetchImpl = fetch, sle
     last = Date.now();
     try {
       const res = await fetchImpl(`${api}?ticker=${encodeURIComponent(symbol)}`, {
-        headers: { 'User-Agent': 'DCAcafe-Bot' },
+        headers: { 'User-Agent': 'DCAcafe-Bot', Accept: 'application/json, application/x-dcacafe' },
       });
       if (res.status === 400) return { status: 'unsupported' };
       if (!res.ok) return { status: 'error' };
